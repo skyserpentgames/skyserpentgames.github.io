@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sky Serpent: Meteor Rush</title>
 <meta name="description" content="Help Cosmo the space snake dodge meteor storms and climb past seven planets. Free on the App Store.">
-<meta name="theme-color" content="#07060f">
+<meta name="theme-color" content="#060a17">
 <meta property="og:title" content="Sky Serpent: Meteor Rush">
 <meta property="og:description" content="One thumb. Endless meteors. Help Cosmo climb to the stars.">
 <meta property="og:image" content="https://skyserpentgames.github.io/img/shot-meteors.webp">
@@ -15,19 +15,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07060f; --bg2:#100d22; --card:#141030; --line:rgba(255,255,255,.08);
-  --text:#f4f2ff; --muted:#a9a3c9; --purple:#7b5cff; --violet:#b06bff; --pink:#ff6bd5; --gold:#ffb547;
-  --grad:linear-gradient(135deg,#7b5cff 0%,#b06bff 50%,#ff6bd5 100%);
+  --bg:#060a17; --bg2:#0b1430; --card:rgba(16,26,60,.72); --line:rgba(255,255,255,.08);
+  --text:#f4f2ff; --muted:#a9a3c9; --purple:#7b5cff; --violet:#ffb547; --pink:#ff6bd5; --gold:#ffb547;
+  --grad:linear-gradient(135deg,#4f8cff 0%,#8b6bff 50%,#ffb547 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#060a17}
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .container{width:min(1160px,100% - 40px);margin-inline:auto}
 
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{background:radial-gradient(120% 80% at 50% 0%,#0f2153 0%,#060a17 60%) fixed}
+main,footer{position:relative;z-index:1}
+.hero-bg{position:absolute;inset:0;z-index:0;background:url(img/hero.webp) center 30%/cover no-repeat;opacity:.55}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,23,.95) 0%,rgba(6,10,23,.65) 45%,rgba(6,10,23,.25) 100%),linear-gradient(180deg,transparent 60%,#060a17 100%)}
+@media (max-width:960px){.hero-bg::after{background:linear-gradient(180deg,rgba(6,10,23,.75) 0%,rgba(6,10,23,.85) 50%,#060a17 100%)}}
 /* ---------- header ---------- */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,6,15,.72);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(6,10,23,.6);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
 .brand img{width:36px;height:36px;border-radius:10px}
@@ -35,8 +41,8 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backd
 .links a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:700;font-size:15px;padding:12px 22px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(155,92,255,.45)}
-.btn-primary:hover{box-shadow:0 12px 40px rgba(155,92,255,.65)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(79,140,255,.45)}
+.btn-primary:hover{box-shadow:0 12px 40px rgba(255,181,71,.5)}
 .btn-ghost{border:1px solid rgba(255,255,255,.18);color:var(--text)}
 .btn-ghost:hover{background:rgba(255,255,255,.06)}
 .btn-sm{padding:9px 18px;font-size:14px}
@@ -45,10 +51,10 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backd
 /* ---------- hero ---------- */
 .hero{position:relative;padding:90px 0 40px;overflow:hidden}
 .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
-.g1{width:620px;height:620px;background:#6a3cff;top:-220px;left:-160px}
-.g2{width:520px;height:520px;background:#d14cff;top:80px;right:-180px;opacity:.38}
+.g1{width:620px;height:620px;background:#2d5bff;top:-220px;left:-160px}
+.g2{width:520px;height:520px;background:#ff9a3c;top:80px;right:-180px;opacity:.38}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(123,92,255,.14);border:1px solid rgba(123,92,255,.35);font-size:13px;font-weight:600;color:#d8ccff;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(79,140,255,.16);border:1px solid rgba(79,140,255,.4);font-size:13px;font-weight:600;color:#cfe0ff;margin-bottom:22px}
 .pill i{width:8px;height:8px;border-radius:50%;background:#5dff9d;box-shadow:0 0 10px #5dff9d}
 h1{font-size:clamp(44px,6.4vw,82px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -74,8 +80,8 @@ h1{font-size:clamp(44px,6.4vw,82px);line-height:1.02;letter-spacing:-.035em;font
 .bf2{right:-2%;top:60px}
 
 /* ---------- logos strip ---------- */
-.strip{border-block:1px solid var(--line);padding:22px 0;margin-top:50px;overflow:hidden;white-space:nowrap}
-.marquee{display:inline-flex;gap:56px;animation:marq 28s linear infinite;font-weight:700;color:#6f6894;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.strip{position:relative;background:rgba(6,10,23,.5);border-block:1px solid var(--line);padding:22px 0;margin-top:50px;overflow:hidden;white-space:nowrap}
+.marquee{display:inline-flex;gap:56px;animation:marq 28s linear infinite;font-weight:700;color:#8c9cc8;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .marquee span::before{content:"✦";margin-right:56px;color:var(--violet)}
 @keyframes marq{to{transform:translateX(-50%)}}
 
@@ -88,10 +94,10 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em;font-
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .split.rev .art{order:-1}
-.art{position:relative;border-radius:36px;background:radial-gradient(120% 120% at 30% 20%,#3b2a8f 0%,#1a1440 45%,#0e0b22 100%);border:1px solid var(--line);height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art{position:relative;border-radius:36px;background:radial-gradient(120% 120% at 30% 20%,#2a4fb0 0%,#12224f 45%,#081126 100%);border:1px solid var(--line);height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .art .phone{position:relative;width:225px;left:auto;top:auto}
-.art.purple{background:radial-gradient(120% 120% at 70% 20%,#8a3cff 0%,#3a1a7a 45%,#120b26 100%)}
-.art.gold{background:radial-gradient(120% 120% at 30% 80%,#b8641f 0%,#4a2a4a 45%,#120b26 100%)}
+.art.purple{background:radial-gradient(120% 120% at 70% 20%,#3d6bff 0%,#1b2a7a 45%,#0a1028 100%)}
+.art.gold{background:radial-gradient(120% 120% at 30% 80%,#c4741f 0%,#4a3050 45%,#0a1028 100%)}
 .checks{list-style:none;margin-top:28px;display:grid;gap:14px}
 .checks li{display:flex;gap:12px;align-items:flex-start;color:#d9d4f2}
 .checks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad) center/14px no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"),var(--grad);margin-top:1px}
@@ -105,9 +111,9 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em;font-
 
 /* feature grid */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:26px;padding:28px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:rgba(176,107,255,.45)}
-.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(123,92,255,.16);border:1px solid rgba(123,92,255,.3);margin-bottom:20px}
+.card{background:rgba(14,22,52,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:26px;padding:28px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,181,71,.45)}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(79,140,255,.16);border:1px solid rgba(79,140,255,.35);margin-bottom:20px}
 .card h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
 .card p{color:var(--muted);font-size:15px}
 .card.wide{grid-column:span 2;display:flex;gap:26px;align-items:center}
@@ -124,14 +130,14 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em;font-
 .calc-out{padding:40px;background:var(--grad);display:flex;flex-direction:column;justify-content:center}
 .calc label{display:block;font-weight:600;margin-bottom:12px}
 .calc label span{float:right;color:var(--violet)}
-input[type=range]{width:100%;accent-color:#b06bff;margin-bottom:30px}
+input[type=range]{width:100%;accent-color:#ffb547;margin-bottom:30px}
 .calc-out .big{font-size:clamp(48px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .calc-out p{font-weight:500;opacity:.92;margin-top:10px}
 .calc-out .planet{margin-top:22px;align-self:flex-start;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
 
 /* faq */
 .faq{max-width:780px;margin:50px auto 0;display:grid;gap:12px}
-details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+details{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
 summary{cursor:pointer;list-style:none;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:20px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:24px;line-height:1;color:var(--violet);transition:transform .25s}
@@ -140,8 +146,8 @@ details p{color:var(--muted);margin-top:12px}
 details a{color:#cbb8ff;text-decoration:underline}
 
 /* final cta */
-.final{position:relative;border-radius:40px;padding:90px 30px;text-align:center;overflow:hidden;background:radial-gradient(90% 140% at 50% 0%,#6d3cff 0%,#3a1a8a 40%,#120b26 100%);border:1px solid rgba(176,107,255,.35)}
-.final img.logo{width:min(420px,80%);margin:0 auto 18px}
+.final{position:relative;border-radius:40px;padding:90px 30px;text-align:center;overflow:hidden;background:linear-gradient(180deg,rgba(6,10,23,.35),rgba(6,10,23,.85)),url(img/hero.webp) center 35%/cover;border:1px solid rgba(255,181,71,.35)}
+.final>*{position:relative}.final img.logo{width:min(420px,80%);margin:0 auto 18px}
 .final .sub{margin:0 auto 34px}
 
 /* footer */
@@ -150,7 +156,7 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
 .foot h4{color:var(--text);font-size:14px;margin-bottom:14px}
 .foot ul{list-style:none;display:grid;gap:10px}
 .foot a:hover{color:var(--text)}
-.legal{margin-top:40px;font-size:12.5px;color:#6f6894;line-height:1.7}
+.legal{margin-top:40px;font-size:12.5px;color:#7f8bb3;line-height:1.7}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
@@ -185,6 +191,7 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
 </head>
 <body>
 
+<canvas id="space" aria-hidden="true"></canvas>
 <header>
   <div class="container nav">
     <a class="brand" href="#top"><img src="img/icon.webp" alt="">Sky Serpent</a>
@@ -201,7 +208,7 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
 <main id="top">
   <!-- HERO -->
   <div class="hero">
-    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="hero-bg"></div><div class="glow g1"></div><div class="glow g2"></div>
     <div class="container hero-grid">
       <div class="rv">
         <div class="pill"><i></i>Now on the App Store</div>
@@ -291,7 +298,7 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
   </section>
 
   <!-- FEATURES -->
-  <section id="features" style="background:linear-gradient(180deg,transparent,var(--bg2) 20%,var(--bg2) 80%,transparent)">
+  <section id="features">
     <div class="container">
       <div class="center rv">
         <div class="eyebrow">Everything inside</div>
@@ -369,7 +376,7 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
   <section style="padding-top:20px">
     <div class="container">
       <div class="final rv">
-        <div class="glow" style="width:400px;height:400px;background:#ff6bd5;bottom:-200px;right:-100px;opacity:.35"></div>
+        
         <img class="logo" src="img/logo.webp" alt="Sky Serpent">
         <h2>Ready to dodge?</h2>
         <p class="sub">Cosmo's waiting at the launch pad. Download free and see how high you can climb.</p>
@@ -414,6 +421,25 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
 </footer>
 
 <script>
+// game-style space: twinkling stars + falling meteors
+(()=>{const c=document.getElementById('space'),x=c.getContext('2d');let W,H,D,stars=[],mets=[];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+ stars=Array.from({length:Math.round(W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,t:Math.random()*6.28,s:Math.random()*.02+.005,z:Math.random()*.6+.2}))}
+function meteor(){const big=Math.random()<.35;mets.push({x:Math.random()*W*1.1,y:-40,vx:-(1+Math.random()*1.5),vy:2.2+Math.random()*2.5,r:big?6+Math.random()*7:2+Math.random()*3,rot:0})}
+let last=0,sy=0;addEventListener('scroll',()=>sy=scrollY,{passive:true});
+function frame(t){x.clearRect(0,0,W,H);
+ for(const s of stars){s.t+=s.s;const a=.35+.65*Math.abs(Math.sin(s.t));const y=((s.y-sy*s.z*.3)%H+H)%H;x.globalAlpha=a;x.fillStyle='#dfe8ff';x.beginPath();x.arc(s.x,y,s.r,0,6.28);x.fill()}
+ x.globalAlpha=1;
+ if(!still&&t-last>900+Math.random()*1400){meteor();last=t}
+ for(let i=mets.length-1;i>=0;i--){const m=mets[i];m.x+=m.vx;m.y+=m.vy;
+  const len=m.r*14,g=x.createLinearGradient(m.x,m.y,m.x-m.vx*len/3,m.y-m.vy*len/3);g.addColorStop(0,'rgba(255,190,90,.85)');g.addColorStop(1,'rgba(255,90,40,0)');
+  x.strokeStyle=g;x.lineWidth=m.r*1.6;x.lineCap='round';x.beginPath();x.moveTo(m.x,m.y);x.lineTo(m.x-m.vx*len/3,m.y-m.vy*len/3);x.stroke();
+  x.fillStyle='#ffd9a0';x.shadowColor='#ff9a3c';x.shadowBlur=m.r*3;x.beginPath();x.arc(m.x,m.y,m.r*.75,0,6.28);x.fill();x.shadowBlur=0;
+  x.fillStyle='#6b4a3a';x.beginPath();x.arc(m.x+m.r*.15,m.y-m.r*.1,m.r*.5,0,6.28);x.fill();
+  if(m.y>H+60||m.x<-80)mets.splice(i,1)}
+ if(!still)requestAnimationFrame(frame)}
+size();addEventListener('resize',size);requestAnimationFrame(frame)})();
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
