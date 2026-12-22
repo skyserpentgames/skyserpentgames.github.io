@@ -3,64 +3,431 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sky Serpent: Meteor Rush – Support</title>
-<meta name="description" content="Sky Serpent: Meteor Rush – help Cosmo the space snake dodge meteor storms. Download, play and get support.">
+<title>Sky Serpent: Meteor Rush</title>
+<meta name="description" content="Help Cosmo the space snake dodge meteor storms and climb past seven planets. Free on the App Store.">
+<meta name="theme-color" content="#07060f">
+<meta property="og:title" content="Sky Serpent: Meteor Rush">
+<meta property="og:description" content="One thumb. Endless meteors. Help Cosmo climb to the stars.">
+<meta property="og:image" content="https://skyserpentgames.github.io/img/shot-meteors.webp">
 <link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#060a17;color:#e8ecff;line-height:1.55}
-  .wrap{max-width:720px;margin:0 auto;padding:40px 20px 60px;text-align:center}
-  .icon{width:120px;height:120px;border-radius:26px;box-shadow:0 10px 40px rgba(80,140,255,.35)}
-  h1{font-size:30px;margin:18px 0 6px}
-  .tag{color:#9fb0e0;margin:0 0 26px}
-  .btn{display:inline-block;margin:6px;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none}
-  .primary{background:#2f6bff;color:#fff}
-  .ghost{border:1px solid #33437a;color:#cfe0ff}
-  .shots{display:flex;gap:12px;overflow-x:auto;padding:28px 0 8px;scroll-snap-type:x mandatory}
-  .shots img{height:340px;border-radius:16px;scroll-snap-align:center;flex:none}
-  section{text-align:left;background:#0d1430;border:1px solid #1c2752;border-radius:16px;padding:20px 22px;margin-top:22px}
-  h2{font-size:19px;margin:0 0 10px;color:#fff}
-  a{color:#7cc4ff}
-  dt{font-weight:600;margin-top:12px;color:#fff}
-  dd{margin:4px 0 0;color:#c3cbe8}
-  footer{margin-top:34px;color:#6c78a3;font-size:13px}
+:root{
+  --bg:#07060f; --bg2:#100d22; --card:#141030; --line:rgba(255,255,255,.08);
+  --text:#f4f2ff; --muted:#a9a3c9; --purple:#7b5cff; --violet:#b06bff; --pink:#ff6bd5; --gold:#ffb547;
+  --grad:linear-gradient(135deg,#7b5cff 0%,#b06bff 50%,#ff6bd5 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{width:min(1160px,100% - 40px);margin-inline:auto}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,6,15,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand img{width:36px;height:36px;border-radius:10px}
+.links{display:flex;gap:30px;font-size:15px;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:700;font-size:15px;padding:12px 22px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(155,92,255,.45)}
+.btn-primary:hover{box-shadow:0 12px 40px rgba(155,92,255,.65)}
+.btn-ghost{border:1px solid rgba(255,255,255,.18);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-sm{padding:9px 18px;font-size:14px}
+.apple{width:18px;height:18px;fill:currentColor}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:90px 0 40px;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.g1{width:620px;height:620px;background:#6a3cff;top:-220px;left:-160px}
+.g2{width:520px;height:520px;background:#d14cff;top:80px;right:-180px;opacity:.38}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(123,92,255,.14);border:1px solid rgba(123,92,255,.35);font-size:13px;font-weight:600;color:#d8ccff;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5dff9d;box-shadow:0 0 10px #5dff9d}
+h1{font-size:clamp(44px,6.4vw,82px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:520px;margin:22px 0 34px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.mini{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.mini div{font-size:13px;color:var(--muted)}
+.mini b{display:block;font-size:26px;color:var(--text);font-weight:800;letter-spacing:-.02em}
+
+/* phone stack */
+.phones{position:relative;height:620px}
+.phone{position:absolute;width:270px;aspect-ratio:9/19.3;border-radius:44px;padding:10px;background:linear-gradient(160deg,#2a2550,#0d0b1d);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12)}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#000;z-index:2}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:35px}
+.p1{left:50%;top:10px;transform:translateX(-50%) rotate(0deg);z-index:3}
+.p2{left:4%;top:90px;transform:rotate(-9deg) scale(.86);z-index:2;opacity:.9}
+.p3{right:2%;top:90px;transform:rotate(9deg) scale(.86);z-index:1;opacity:.9}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.badge-float{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;background:rgba(20,16,48,.82);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:13px;font-weight:600;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.badge-float span{font-size:22px}
+.bf1{left:-2%;bottom:120px}
+.bf2{right:-2%;top:60px}
+
+/* ---------- logos strip ---------- */
+.strip{border-block:1px solid var(--line);padding:22px 0;margin-top:50px;overflow:hidden;white-space:nowrap}
+.marquee{display:inline-flex;gap:56px;animation:marq 28s linear infinite;font-weight:700;color:#6f6894;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.marquee span::before{content:"✦";margin-right:56px;color:var(--violet)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:110px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-bottom:14px}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.sub{color:var(--muted);font-size:18px;max-width:560px;margin-top:18px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split.rev .art{order:-1}
+.art{position:relative;border-radius:36px;background:radial-gradient(120% 120% at 30% 20%,#3b2a8f 0%,#1a1440 45%,#0e0b22 100%);border:1px solid var(--line);height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art .phone{position:relative;width:225px;left:auto;top:auto}
+.art.purple{background:radial-gradient(120% 120% at 70% 20%,#8a3cff 0%,#3a1a7a 45%,#120b26 100%)}
+.art.gold{background:radial-gradient(120% 120% at 30% 80%,#b8641f 0%,#4a2a4a 45%,#120b26 100%)}
+.checks{list-style:none;margin-top:28px;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:#d9d4f2}
+.checks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad) center/14px no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"),var(--grad);margin-top:1px}
+
+/* hero art card */
+.cosmo{position:relative;border-radius:36px;overflow:hidden;height:560px;border:1px solid var(--line)}
+.cosmo img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cosmo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,6,15,.9))}
+.cosmo .cap{position:absolute;left:28px;bottom:26px;z-index:2;font-weight:700;font-size:20px}
+.cosmo .cap small{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+
+/* feature grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:26px;padding:28px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(176,107,255,.45)}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(123,92,255,.16);border:1px solid rgba(123,92,255,.3);margin-bottom:20px}
+.card h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card.wide{grid-column:span 2;display:flex;gap:26px;align-items:center}
+.card.wide img{width:150px;border-radius:22px;flex:none}
+
+/* gallery */
+.gallery{display:flex;gap:20px;overflow-x:auto;padding:50px 20px 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.gallery img{height:460px;border-radius:30px;flex:none;scroll-snap-align:center;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+
+/* climb calculator */
+.calc{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.calc-in{padding:40px}
+.calc-out{padding:40px;background:var(--grad);display:flex;flex-direction:column;justify-content:center}
+.calc label{display:block;font-weight:600;margin-bottom:12px}
+.calc label span{float:right;color:var(--violet)}
+input[type=range]{width:100%;accent-color:#b06bff;margin-bottom:30px}
+.calc-out .big{font-size:clamp(48px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.calc-out p{font-weight:500;opacity:.92;margin-top:10px}
+.calc-out .planet{margin-top:22px;align-self:flex-start;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
+
+/* faq */
+.faq{max-width:780px;margin:50px auto 0;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--violet);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px}
+details a{color:#cbb8ff;text-decoration:underline}
+
+/* final cta */
+.final{position:relative;border-radius:40px;padding:90px 30px;text-align:center;overflow:hidden;background:radial-gradient(90% 140% at 50% 0%,#6d3cff 0%,#3a1a8a 40%,#120b26 100%);border:1px solid rgba(176,107,255,.35)}
+.final img.logo{width:min(420px,80%);margin:0 auto 18px}
+.final .sub{margin:0 auto 34px}
+
+/* footer */
+footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:50px}
+.foot h4{color:var(--text);font-size:14px;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot a:hover{color:var(--text)}
+.legal{margin-top:40px;font-size:12.5px;color:#6f6894;line-height:1.7}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:960px){
+  .links{display:none}
+  .hero{padding-top:60px}
+  .hero-grid,.split,.calc{grid-template-columns:1fr}
+  .split.rev .art{order:0}
+  .phones{height:540px}
+  .phone{width:230px}
+  .grid{grid-template-columns:1fr 1fr}
+  .card.wide{grid-column:span 2}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:span 2}
+  section{padding:80px 0}
+  .art,.cosmo{height:480px}
+  .art .phone{width:195px}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .card.wide{grid-column:auto;flex-direction:column;align-items:flex-start}
+  .p2{left:-12%}.p3{right:-12%}
+  .bf1{left:0;bottom:60px}.bf2{right:0;top:20px}
+  .gallery img{height:380px}
+  .calc-in,.calc-out{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){.float,.marquee{animation:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <img class="icon" src="img/icon.webp" alt="Sky Serpent app icon">
-  <h1>Sky Serpent: Meteor Rush</h1>
-  <p class="tag">Help Cosmo the space snake dodge meteor storms and climb past the planets.</p>
-  <a class="btn primary" href="https://apps.apple.com/app/id6842295043">Download on the App Store</a>
-  <a class="btn ghost" href="play.html">Play in your browser</a>
 
-  <div class="shots">
-    <img src="img/shot-home.webp" alt="Home screen">
-    <img src="img/shot-meteors.webp" alt="Dodging meteors">
-    <img src="img/shot-boost.webp" alt="Boost">
-    <img src="img/shot-map.webp" alt="Planet map">
-    <img src="img/shot-win.webp" alt="Level complete">
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top"><img src="img/icon.webp" alt="">Sky Serpent</a>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#climb">Climb</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6842295043">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="container hero-grid">
+      <div class="rv">
+        <div class="pill"><i></i>Now on the App Store</div>
+        <h1>One thumb.<br>Endless meteors.<br><span class="grad-text">How high can Cosmo climb?</span></h1>
+        <p class="lead">Slide to weave a little space snake through falling meteor storms, grab near misses for bonus points and climb past seven planets, each with its own gravity.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6842295043">
+            <svg class="apple" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.69-.92 2.69.97.08 1.96-.49 2.57-1.24z"/></svg>
+            Get it free
+          </a>
+          <a class="btn btn-ghost" href="play.html">Play in browser</a>
+        </div>
+        <div class="mini">
+          <div><b>7</b>planets to climb</div>
+          <div><b>1</b>thumb to play</div>
+          <div><b>$0</b>to download</div>
+        </div>
+      </div>
+
+      <div class="phones rv">
+        <div class="phone p2"><img src="img/shot-home.webp" alt="Sky Serpent home screen"></div>
+        <div class="phone p3"><img src="img/shot-map.webp" alt="Planet map"></div>
+        <div class="phone p1 float"><img src="img/shot-meteors.webp" alt="Cosmo dodging meteors"></div>
+        <div class="badge-float bf1 float" style="animation-delay:-2s"><span>☄️</span>Near miss! +50</div>
+        <div class="badge-float bf2 float" style="animation-delay:-4s"><span>🪐</span>New planet unlocked</div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="marquee">
+        <span>Dodge meteors</span><span>Climb planets</span><span>Near-miss bonuses</span><span>Phoenix feathers</span><span>Daily rewards</span><span>Collect helmets</span>
+        <span>Dodge meteors</span><span>Climb planets</span><span>Near-miss bonuses</span><span>Phoenix feathers</span><span>Daily rewards</span><span>Collect helmets</span>
+      </div>
+    </div>
   </div>
 
-  <section>
-    <h2>Support</h2>
-    <p>Questions, bugs or ideas? Email us at <a href="mailto:skyserpentgame@gmail.com">skyserpentgame@gmail.com</a> and we'll get back to you.</p>
-    <dl>
-      <dt>How do I play?</dt>
-      <dd>Slide one thumb left and right to steer Cosmo between falling meteors. Grab near misses for bonus points.</dd>
-      <dt>I lost my progress.</dt>
-      <dd>Progress is saved on your device. Deleting the app removes it, so keep the app installed when updating.</dd>
-      <dt>An ad didn't play.</dt>
-      <dd>Ads need an internet connection and sometimes none are available. Try again in a moment.</dd>
-    </dl>
+  <!-- HOW -->
+  <section id="how">
+    <div class="container split">
+      <div class="rv">
+        <div class="eyebrow">Meet Cosmo</div>
+        <h2>A snake with big dreams and <span class="grad-text">terrible luck.</span></h2>
+        <p class="sub">Cosmo strapped on a helmet and pointed himself at the stars. The universe answered with meteors. Lots of them.</p>
+        <ul class="checks">
+          <li>Slide anywhere on the screen to steer. No buttons, no fuss.</li>
+          <li>Starts gentle, then the storms get wild as you climb.</li>
+          <li>Cosmo cheers you on (and grumbles when you crash).</li>
+        </ul>
+      </div>
+      <div class="cosmo rv">
+        <img src="img/hero.webp" alt="Cosmo the space snake flying through a meteor storm">
+        <div class="cap">Cosmo<small>Professional meteor dodger</small></div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Privacy</h2>
-    <p>Sky Serpent does not ask for your name, email or location and does not track you across other apps. Your game progress stays on your device. Optional rewarded ads are provided by Google AdMob, which may use device information to show ads as described in <a href="https://policies.google.com/technologies/ads">Google's advertising policy</a>.</p>
+  <section style="padding-top:0">
+    <div class="container split rev">
+      <div class="rv">
+        <div class="eyebrow">Seven worlds</div>
+        <h2>Every planet <span class="grad-text">plays different.</span></h2>
+        <p class="sub">Each world brings its own gravity, its own colors and its own nasty surprises. Splitting meteors, faster storms and narrow gaps keep you on your toes.</p>
+        <ul class="checks">
+          <li>Unlock the next planet by climbing far enough.</li>
+          <li>Watch out for meteors that split in two.</li>
+          <li>Short runs, perfect for a quick break.</li>
+        </ul>
+      </div>
+      <div class="art purple rv"><div class="phone float"><img src="img/shot-map.webp" alt="Planet map"></div></div>
+    </div>
   </section>
 
-  <footer>© 2026 Sky Serpent</footer>
-</div>
+  <section style="padding-top:0">
+    <div class="container split">
+      <div class="rv">
+        <div class="eyebrow">Power-ups</div>
+        <h2>Boost, shield, <span class="grad-text">second chances.</span></h2>
+        <p class="sub">Grab boosts mid-run, spend a Phoenix Feather to keep climbing after a crash, and scratch daily cards for surprise rewards.</p>
+        <ul class="checks">
+          <li>Phoenix Feathers let you continue a great run.</li>
+          <li>Daily scratch cards with coins and goodies.</li>
+          <li>Unlock fun helmets for Cosmo.</li>
+        </ul>
+      </div>
+      <div class="art gold rv"><div class="phone float"><img src="img/shot-boost.webp" alt="Boost power-up"></div></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" style="background:linear-gradient(180deg,transparent,var(--bg2) 20%,var(--bg2) 80%,transparent)">
+    <div class="container">
+      <div class="center rv">
+        <div class="eyebrow">Everything inside</div>
+        <h2>Small game. <span class="grad-text">Big fun.</span></h2>
+        <p class="sub">Built for one-handed play anywhere: on the bus, in line, or "just one more run" before bed.</p>
+      </div>
+      <div class="grid">
+        <div class="card rv"><div class="ico">👆</div><h3>One-thumb controls</h3><p>Slide to steer. That's the whole tutorial.</p></div>
+        <div class="card rv"><div class="ico">☄️</div><h3>Near-miss bonus</h3><p>Brush past a meteor without touching it for extra points.</p></div>
+        <div class="card rv"><div class="ico">🪐</div><h3>7 planets</h3><p>New gravity, new colors and new challenges on every world.</p></div>
+        <div class="card wide rv"><img src="img/shot-scratch.webp" alt="Daily scratch card"><div><div class="ico">🎁</div><h3>Daily rewards</h3><p>Come back each day for a scratch card full of coins, feathers and surprises.</p></div></div>
+        <div class="card rv"><div class="ico">🪖</div><h3>Helmet collection</h3><p>Dress Cosmo up with helmets you unlock as you play.</p></div>
+        <div class="card rv"><div class="ico">📴</div><h3>Plays offline</h3><p>No signal? No problem. Your progress saves on your phone.</p></div>
+        <div class="card rv"><div class="ico">🔒</div><h3>No sign-up</h3><p>No account, no email, no name. Just open and play.</p></div>
+        <div class="card rv"><div class="ico">💸</div><h3>Free to play</h3><p>Download free. Optional ads give you bonus chances.</p></div>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <img src="img/shot-home.webp" alt="Home screen">
+      <img src="img/shot-meteors.webp" alt="Meteor storm">
+      <img src="img/shot-boost.webp" alt="Boost">
+      <img src="img/shot-map.webp" alt="Planet map">
+      <img src="img/shot-scratch.webp" alt="Scratch card">
+      <img src="img/shot-win.webp" alt="Level complete">
+    </div>
+  </section>
+
+  <!-- CLIMB CALCULATOR -->
+  <section id="climb">
+    <div class="container">
+      <div class="center rv">
+        <div class="eyebrow">Just for fun</div>
+        <h2>How far could <span class="grad-text">Cosmo climb?</span></h2>
+        <p class="sub">Move the sliders to see how high a few minutes a day could take you.</p>
+      </div>
+      <div class="calc rv">
+        <div class="calc-in">
+          <label>Runs per day <span id="rv">5</span></label>
+          <input id="runs" type="range" min="1" max="30" value="5">
+          <label>Meteors dodged per run <span id="mv">40</span></label>
+          <input id="mets" type="range" min="5" max="200" value="40" step="5">
+          <label>Days playing <span id="dv">30</span></label>
+          <input id="days" type="range" min="1" max="365" value="30">
+        </div>
+        <div class="calc-out">
+          <div class="big" id="total">6,000</div>
+          <p>meteors dodged. Cosmo is proud of you.</p>
+          <div class="planet" id="planet">🪐 Planet 4 territory</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="container">
+      <div class="center rv">
+        <div class="eyebrow">Support</div>
+        <h2>Questions? <span class="grad-text">We've got you.</span></h2>
+      </div>
+      <div class="faq">
+        <details class="rv"><summary>Is Sky Serpent free?</summary><p>Yes. The game is free to download and play. Optional rewarded ads give you extra chances, like continuing a run.</p></details>
+        <details class="rv"><summary>How do I play?</summary><p>Slide one thumb left and right anywhere on the screen to steer Cosmo between falling meteors. Brush past meteors without touching them for near-miss bonus points.</p></details>
+        <details class="rv"><summary>Is it on Android?</summary><p>Android is coming soon. Until then you can <a href="play.html">play in your browser</a>.</p></details>
+        <details class="rv"><summary>I lost my progress. What happened?</summary><p>Progress is saved on your device. Deleting the app removes it, so keep the app installed when updating.</p></details>
+        <details class="rv"><summary>An ad didn't play.</summary><p>Ads need an internet connection and sometimes none are available. Wait a moment and try again.</p></details>
+        <details class="rv" id="privacy"><summary>What about my privacy?</summary><p>Sky Serpent doesn't ask for your name, email or location, and doesn't track you across other apps. Your progress stays on your device. Optional rewarded ads are provided by Google AdMob, which may use device information to show ads as described in <a href="https://policies.google.com/technologies/ads">Google's advertising policy</a>.</p></details>
+        <details class="rv"><summary>How do I contact you?</summary><p>Email <a href="mailto:skyserpentgame@gmail.com">skyserpentgame@gmail.com</a> with questions, bugs or ideas. We read every message.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="padding-top:20px">
+    <div class="container">
+      <div class="final rv">
+        <div class="glow" style="width:400px;height:400px;background:#ff6bd5;bottom:-200px;right:-100px;opacity:.35"></div>
+        <img class="logo" src="img/logo.webp" alt="Sky Serpent">
+        <h2>Ready to dodge?</h2>
+        <p class="sub">Cosmo's waiting at the launch pad. Download free and see how high you can climb.</p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6842295043">
+            <svg class="apple" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.69-.92 2.69.97.08 1.96-.49 2.57-1.24z"/></svg>
+            Download on the App Store
+          </a>
+          <a class="btn btn-ghost" href="play.html">Play in browser</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><img src="img/icon.webp" alt="">Sky Serpent</a>
+        <p style="margin-top:14px;max-width:320px">A one-thumb arcade game about a space snake, a lot of meteors and a long way up.</p>
+      </div>
+      <div>
+        <h4>Game</h4>
+        <ul>
+          <li><a href="https://apps.apple.com/app/id6842295043">App Store</a></li>
+          <li><a href="play.html">Play in browser</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="mailto:skyserpentgame@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Sky Serpent. All rights reserved. Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+<script>
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// climb calculator
+const $=id=>document.getElementById(id);
+const planets=['🌑 Still on the launch pad','🌍 Planet 1 explorer','🔴 Planet 2 climber','🟠 Planet 3 ace','🪐 Planet 4 territory','🔵 Planet 5 legend','🟣 Planet 6 hero','⭐ Planet 7: master of the stars'];
+function calc(){
+  const r=+$('runs').value,m=+$('mets').value,d=+$('days').value,t=r*m*d;
+  $('rv').textContent=r;$('mv').textContent=m;$('dv').textContent=d;
+  $('total').textContent=t.toLocaleString();
+  const i=Math.min(7,Math.floor(Math.log10(Math.max(1,t))*1.6)-1);
+  $('planet').textContent=planets[Math.max(0,i)];
+}
+['runs','mets','days'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
 </body>
 </html>
