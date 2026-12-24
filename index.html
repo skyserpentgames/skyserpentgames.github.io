@@ -162,6 +162,18 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 
+/* characters */
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.char{position:relative;border-radius:28px;overflow:hidden;background:rgba(14,22,52,.6);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.char:hover{transform:translateY(-6px);border-color:rgba(255,181,71,.5)}
+.char img{width:100%;aspect-ratio:1;object-fit:cover}
+.char .info{padding:18px 20px 22px}
+.char h3{font-size:21px;font-weight:800}
+.char p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.char .tag{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(79,140,255,.16);border:1px solid rgba(79,140,255,.35);color:#cfe0ff}
+.char .tag.gold{background:rgba(255,181,71,.16);border-color:rgba(255,181,71,.45);color:#ffd892}
+.char .voice{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(6,10,23,.7);backdrop-filter:blur(6px)}
+@media (max-width:960px){.chars{grid-template-columns:1fr 1fr}}
 /* responsive */
 @media (max-width:960px){
   .links{display:none}
@@ -197,6 +209,7 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
     <a class="brand" href="#top"><img src="img/icon.webp" alt="">Sky Serpent</a>
     <nav class="links">
       <a href="#how">How it works</a>
+      <a href="#characters">Characters</a>
       <a href="#features">Features</a>
       <a href="#climb">Climb</a>
       <a href="#faq">FAQ</a>
@@ -297,6 +310,23 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
     </div>
   </section>
 
+  <!-- CHARACTERS -->
+  <section id="characters">
+    <div class="container">
+      <div class="center rv">
+        <div class="eyebrow">New crew</div>
+        <h2>Pick your <span class="grad-text">space hero.</span></h2>
+        <p class="sub">Every character has their own look and their own voice. Unlock them by watching a few ads, or get Pro to unlock everyone at once.</p>
+      </div>
+      <div class="chars">
+        <div class="char rv"><span class="voice">🔊 Talks</span><img src="img/icon.webp" alt="Cosmo the space snake"><div class="info"><h3>Cosmo</h3><p>The original space snake. Big dreams, terrible luck.</p><span class="tag">Free</span></div></div>
+        <div class="char rv"><span class="voice">🔊 Talks</span><img src="img/char-rocky.webp" alt="Rocky the dragon"><div class="info"><h3>Rocky</h3><p>A tough little Chinese dragon with legs, a fiery mane and a lot of attitude.</p><span class="tag">Unlock with 3 ads</span></div></div>
+        <div class="char rv"><span class="voice">🔊 Talks</span><img src="img/char-speedy.webp" alt="Speedy the phoenix"><div class="info"><h3>Speedy</h3><p>A blazing phoenix who flaps her wings and spreads them wide when she wins.</p><span class="tag">Unlock with 5 ads</span></div></div>
+        <div class="char rv"><span class="voice">🔊 Talks</span><img src="img/char-nova.webp" alt="Nova the galaxy serpent"><div class="info"><h3>Nova ★</h3><p>The legendary galaxy serpent, sparkling with stars and wearing a golden crown.</p><span class="tag gold">Pro exclusive</span></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURES -->
   <section id="features">
     <div class="container">
@@ -363,6 +393,7 @@ footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
       <div class="faq">
         <details class="rv"><summary>Is Sky Serpent free?</summary><p>Yes. The game is free to download and play. Optional rewarded ads give you extra chances, like continuing a run.</p></details>
         <details class="rv"><summary>How do I play?</summary><p>Slide one thumb left and right anywhere on the screen to steer Cosmo between falling meteors. Brush past meteors without touching them for near-miss bonus points.</p></details>
+        <details class="rv"><summary>How do I unlock characters?</summary><p>Open Characters from the home screen. Rocky unlocks after 3 short ads and Speedy after 5, and your progress is saved. Nova is included with Pro, which also unlocks every character right away and skips ads.</p></details>
         <details class="rv"><summary>Is it on Android?</summary><p>Android is coming soon. Until then you can <a href="play.html">play in your browser</a>.</p></details>
         <details class="rv"><summary>I lost my progress. What happened?</summary><p>Progress is saved on your device. Deleting the app removes it, so keep the app installed when updating.</p></details>
         <details class="rv"><summary>An ad didn't play.</summary><p>Ads need an internet connection and sometimes none are available. Wait a moment and try again.</p></details>
